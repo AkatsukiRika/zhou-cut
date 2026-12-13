@@ -1,0 +1,6 @@
+[workspace]
+members = ["crates/editor", "tools/bindgen"]
+resolver = "3"
+
+[workspace.dependencies]
+uniffi = { version = "=0.31.2", default-features = false }

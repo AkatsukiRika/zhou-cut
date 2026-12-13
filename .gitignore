@@ -8,23 +8,44 @@ keystore.properties
 *.jks
 *.keystore
 *.p12
+*.pfx
 *.mobileprovision
+*.provisionprofile
 *.p8
 *.pem
 *.key
+.xcode.env.local
+*.local.xcconfig
 
-# Android, Xcode, Rust and Python build products
+# Gradle and Xcode build directories include generated UniFFI bindings
+build/
+
+# Android Studio, native builds and exported packages
 .idea/
+*.iml
 .gradle/
 .kotlin/
 .cxx/
-build/
+.externalNativeBuild/
+*.apk
+*.apk.idsig
+*.apks
+*.aab
+*.hprof
+
+# Xcode user state, archives and debug symbols
 DerivedData/
 xcuserdata/
 *.xcuserstate
 *.xcresult/
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+*.ipa
 .swiftpm/
 .build/
+
+# Cargo and Python build products
 target/
 __pycache__/
 *.py[cod]

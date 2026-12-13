@@ -2,7 +2,20 @@
 
 面向 Android 和 iOS 的移动影像编辑项目。首个目标是让用户从相册打开一段视频，边预览边裁切、调色和变速，随时恢复草稿，并把成片存回相册。
 
-**当前处于 M0 预研阶段。** 仓库提供设计文档和可执行的桌面参考实验。移动应用与 Rust 引擎尚未创建，暂无 APK 或 iOS 安装包。
+**当前处于 M0 预研阶段。** Android 和 iOS 最小应用通过 UniFFI 调用同一个 Rust 时间映射函数，展示固定片段的输出时长和原片时刻。尚未接入视频播放、调色和导出。
+
+## 构建最小应用
+
+按[验证指南](docs/validation.md#m0-01-工程与绑定)准备 Rust、Android SDK 和 Xcode，在仓库根目录执行。两端构建都会重新生成对应语言的绑定。
+
+```sh
+cargo test --workspace --locked
+apps/android/gradlew -p apps/android :app:assembleDebug
+xcodebuild -project apps/ios/ZhouCut.xcodeproj -scheme ZhouCut \
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath artifacts/DerivedData build
+```
+
+用 Android Studio 打开 `apps/android/`，或用 Xcode 打开 `apps/ios/ZhouCut.xcodeproj`，选择模拟器运行。示例保留原片 [1s, 5s)，以 2× 播放，屏幕应显示输出时长 2 秒，输出 0.5 秒对应原片 2 秒。M0-01 无需真机。
 
 ## 本地运行参考实验
 

@@ -1,0 +1,468 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		25826EA9B795749AAFB2EB72 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 046A629083B659CCA0FEDE32 /* Foundation.framework */; };
+		37F7389B9ECA41245FF05FBE /* ZhouCutApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E463F6A7A3DE715DDC6F73F4 /* ZhouCutApp.swift */; };
+		9E71F2C3F4E2F54A1847805B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 046A629083B659CCA0FEDE32 /* Foundation.framework */; };
+		C74297B58B7C58FA0F28B887 /* MappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59A2A95302BAE83393CCEA1 /* MappingTests.swift */; };
+		E7AF3BFC11B6B37F7B1A71C7 /* zhoucut_editor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3370F9B58A7F7AF5DEC8A2F6 /* zhoucut_editor.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A2F39F4A7D5CF2936FE1D80C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C3D4B2C96C3CA9C54196ED46 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9EE4E1DAF5672817FAD0A7FB;
+			remoteInfo = ZhouCut;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		046A629083B659CCA0FEDE32 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		3370F9B58A7F7AF5DEC8A2F6 /* zhoucut_editor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = zhoucut_editor.swift; path = build/generated/zhoucut_editor.swift; sourceTree = "<group>"; };
+		7F872D397E400D8024DA31FF /* build-editor.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "build-editor.sh"; sourceTree = "<group>"; };
+		89106420725EFC397DB32A8B /* ZhouCutTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZhouCutTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E463F6A7A3DE715DDC6F73F4 /* ZhouCutApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ZhouCutApp.swift; path = ZhouCut/ZhouCutApp.swift; sourceTree = "<group>"; };
+		F59A2A95302BAE83393CCEA1 /* MappingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MappingTests.swift; path = ZhouCutTests/MappingTests.swift; sourceTree = "<group>"; };
+		FCD3AFFF9276ACBBC3F311CB /* ZhouCut.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZhouCut.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		052D3AB34F8CDFA8B08EBC74 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25826EA9B795749AAFB2EB72 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		238EE5A18B65C3E98FB036BA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E71F2C3F4E2F54A1847805B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5655497BCFF7156C8D5CD9DB /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				046A629083B659CCA0FEDE32 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		9D5A75001B20FD5D4B88F378 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FCD3AFFF9276ACBBC3F311CB /* ZhouCut.app */,
+				89106420725EFC397DB32A8B /* ZhouCutTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B74B571742471A6875011785 = {
+			isa = PBXGroup;
+			children = (
+				9D5A75001B20FD5D4B88F378 /* Products */,
+				CD2978FB821331B33F4FA2B9 /* Frameworks */,
+				E463F6A7A3DE715DDC6F73F4 /* ZhouCutApp.swift */,
+				3370F9B58A7F7AF5DEC8A2F6 /* zhoucut_editor.swift */,
+				F59A2A95302BAE83393CCEA1 /* MappingTests.swift */,
+				7F872D397E400D8024DA31FF /* build-editor.sh */,
+			);
+			sourceTree = "<group>";
+		};
+		CD2978FB821331B33F4FA2B9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				5655497BCFF7156C8D5CD9DB /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8D79A52EF8AE8ED9C418F15B /* ZhouCutTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1523618E82F1849515A19E0E /* Build configuration list for PBXNativeTarget "ZhouCutTests" */;
+			buildPhases = (
+				681210A90DED6E7A67A5D106 /* Sources */,
+				238EE5A18B65C3E98FB036BA /* Frameworks */,
+				E6ACEEE306E0C18A0AB4B424 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CF4E4CC17C21E58EA1BA423C /* PBXTargetDependency */,
+			);
+			name = ZhouCutTests;
+			productName = ZhouCutTests;
+			productReference = 89106420725EFC397DB32A8B /* ZhouCutTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9EE4E1DAF5672817FAD0A7FB /* ZhouCut */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 099E221A16C4A9A5A0EC2153 /* Build configuration list for PBXNativeTarget "ZhouCut" */;
+			buildPhases = (
+				9735E77172EF203AE043A858 /* Build Rust editor and Swift bindings */,
+				D882462549F89322DD118F73 /* Sources */,
+				052D3AB34F8CDFA8B08EBC74 /* Frameworks */,
+				BE154BA3626AA997250D11D0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZhouCut;
+			productName = ZhouCut;
+			productReference = FCD3AFFF9276ACBBC3F311CB /* ZhouCut.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C3D4B2C96C3CA9C54196ED46 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = A475A6082173D3B2FA07D508 /* Build configuration list for PBXProject "ZhouCut" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B74B571742471A6875011785;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9D5A75001B20FD5D4B88F378 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9EE4E1DAF5672817FAD0A7FB /* ZhouCut */,
+				8D79A52EF8AE8ED9C418F15B /* ZhouCutTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BE154BA3626AA997250D11D0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E6ACEEE306E0C18A0AB4B424 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		9735E77172EF203AE043A858 /* Build Rust editor and Swift bindings */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Rust editor and Swift bindings";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/build/generated/zhoucut_editor.swift",
+				"$(SRCROOT)/build/generated/zhoucut_editorFFI.h",
+				"$(SRCROOT)/build/generated/zhoucut_editorFFI.modulemap",
+				"$(DERIVED_FILE_DIR)/libzhoucut_editor.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "bash \"$SRCROOT/build-editor.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		681210A90DED6E7A67A5D106 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C74297B58B7C58FA0F28B887 /* MappingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D882462549F89322DD118F73 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37F7389B9ECA41245FF05FBE /* ZhouCutApp.swift in Sources */,
+				E7AF3BFC11B6B37F7B1A71C7 /* zhoucut_editor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CF4E4CC17C21E58EA1BA423C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ZhouCut;
+			target = 9EE4E1DAF5672817FAD0A7FB /* ZhouCut */;
+			targetProxy = A2F39F4A7D5CF2936FE1D80C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		36DDA2FC4A1B48774E2CC873 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhoucut.app.tests;
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZhouCut.app/ZhouCut";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		557BEE0DF03EC9F9D9DFE7B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		754B38632A22C722379189F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhoucut.app.tests;
+				SDKROOT = iphoneos;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZhouCut.app/ZhouCut";
+			};
+			name = Debug;
+		};
+		8078CD66C775634B368A7236 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_KEY_CFBundleDisplayName = "洲剪";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"\"$(DERIVED_FILE_DIR)/libzhoucut_editor.a\"",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhoucut.app;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/ZhouCut/BridgingHeader.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C1954D1AEA639FDD67884BC7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_KEY_CFBundleDisplayName = "洲剪";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"\"$(DERIVED_FILE_DIR)/libzhoucut_editor.a\"",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zhoucut.app;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/ZhouCut/BridgingHeader.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C675EB57C2210FA499EB74EC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		099E221A16C4A9A5A0EC2153 /* Build configuration list for PBXNativeTarget "ZhouCut" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1954D1AEA639FDD67884BC7 /* Release */,
+				8078CD66C775634B368A7236 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1523618E82F1849515A19E0E /* Build configuration list for PBXNativeTarget "ZhouCutTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				36DDA2FC4A1B48774E2CC873 /* Release */,
+				754B38632A22C722379189F0 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A475A6082173D3B2FA07D508 /* Build configuration list for PBXProject "ZhouCut" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C675EB57C2210FA499EB74EC /* Debug */,
+				557BEE0DF03EC9F9D9DFE7B1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C3D4B2C96C3CA9C54196ED46 /* Project object */;
+}
