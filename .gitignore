@@ -1,0 +1,37 @@
+# Local configuration and signing
+.DS_Store
+.env
+.env.*
+!.env.example
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.p8
+*.pem
+*.key
+
+# Android, Xcode, Rust and Python build products
+.idea/
+.gradle/
+.kotlin/
+.cxx/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult/
+.swiftpm/
+.build/
+target/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local media, profiles and device captures
+/local-media/
+/artifacts/
+*.trace/
+*.perfetto-trace
