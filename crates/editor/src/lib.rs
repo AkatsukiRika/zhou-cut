@@ -1,5 +1,8 @@
 uniffi::setup_scaffolding!();
 
+mod offscreen;
+pub use offscreen::{GrayRampReport, RenderError, probe_gray_ramp};
+
 /// 精确秒数为 ticks / timescale，约分后跨语言传递。
 #[derive(Debug, PartialEq, uniffi::Record)]
 pub struct Time {

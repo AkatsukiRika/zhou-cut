@@ -88,6 +88,55 @@ tools/generate-bindings.sh kotlin apps/android/app/build/generated/editor/kotlin
 tools/generate-bindings.sh swift apps/ios/build/generated
 ```
 
+## M0-02 离屏渲染
+
+在 Android 和 iOS 模拟器中分别调用同一个 Rust 诊断入口。两端均须实际提交 WGSL 渲染并回读纹理。没有可用的图形后端时测试失败。此项无需真机、视频或相册权限。
+
+固定输入为一张 64×4 的 `Rgba8Unorm` 纹理。按行从左上角开始，RGB 三通道都取 `g = 64*y + x`，覆盖全范围 0–255。偶数行 Alpha 为 255，奇数行为 128，使用非预乘颜色。直接处理归一化码值，不做 sRGB 转换或视频有限范围映射。
+
+对比度以 0.5 为中心，RGB 预期为 `round(clamp((g - 127.5) * contrast + 127.5, 0, 255))`。逐像素检查三个通道的绝对误差，Alpha 始终要求原样保留。
+
+| 对比度 | 输入 0、64、127、128、191、255 的预期灰度 | RGB 每通道最大允许误差 |
+| ---: | --- | ---: |
+| 1.0 | 0、64、127、128、191、255 | 0 |
+| 1.5 | 0、32、127、128、223、255 | 1 个 8 位码值 |
+
+### 运行和判读
+
+沿用 M0-01 的工具链和绑定生成命令。桌面测试需要 Metal 或 Vulkan。先启动支持 Vulkan 的 Android 模拟器，并按本机安装情况选择支持 Metal 的 iOS 模拟器。
+
+```sh
+cargo test -p zhoucut-renderer --locked -- --nocapture
+apps/android/gradlew -p apps/android :app:connectedDebugAndroidTest
+xcodebuild -project apps/ios/ZhouCut.xcodeproj -scheme ZhouCut \
+  -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath artifacts/DerivedData test
+```
+
+[Android 仪器测试](../apps/android/app/src/androidTest/java/com/zhoucut/app/OffscreenTest.kt)和 [iOS XCTest](../apps/ios/ZhouCutTests/OffscreenTests.swift) 通过 UniFFI 调用 `probeGrayRamp`。[渲染层](../crates/renderer/src/probe.rs)上传一次合成图，用[同一着色器](../crates/renderer/src/contrast.wgsl)绘制到另一张纹理，再复制到回读缓冲。等待提交完成并成功映射后，Rust 检查整张图，释放映射和资源。每次调用只返回后端、RGB 和 Alpha 的最大绝对误差以及输入 64、191 的红通道读数。Android 用 `adb -e logcat -d -s OffscreenTest:I` 查读数，iOS 查看测试控制台。
+
+此同步入口每次都创建设备与管线，仅用于固定图诊断。视频通路仍需验证原生缓冲导入、颜色转换、资源复用和同步，不能用这里的回读推断每帧拷贝次数或播放性能。
+
+### 实测结果
+
+2026-12-13 使用 wgpu 28.0.0 和 M0-01 的工具链。每个环境分别渲染两次，每次检查 256 个像素。表中采样值按输入 64、191 排列，最大误差取两次渲染中的较大值。
+
+| 环境 | 后端 | 恒等 | 对比度 1.5 | RGB / Alpha 最大误差 |
+| --- | --- | --- | --- | --- |
+| Apple Silicon 桌面 | Metal | 64、191 | 32、223 | 0 / 0 |
+| Android 16 模拟器（API 36，arm64） | Vulkan（SwiftShader） | 64、191 | 32、223 | 0 / 0 |
+| iOS 27.2 模拟器（iPhone 17） | Metal | 64、191 | 32、223 | 0 / 0 |
+
+Rust 工作区 6 项测试、Android 仪器测试 2 项和 iOS XCTest 2 项通过。Android 调试包与 iOS 无签名设备构建成功。未运行真机测试，SwiftShader 为软件实现。M0-03、M0-04 仍需在各自目标手机上验证。
+
+### Android 模拟器兼容性
+
+在 API 36 arm64 模拟器上使用 SwiftShader，恢复 wgpu 默认调试标志后运行上述仪器测试，可复测以下问题。
+
+- 默认配置创建输入纹理时，`vulkan.ranchu.so` 在 `vk_common_SetDebugUtilsObjectNameEXT` 中空指针崩溃。
+- 只设置 `DISCARD_HAL_LABELS` 后越过该处，但 SwiftShader 报告 `Invalid source language operand: 10`，渲染未返回，停止了该次测试。
+
+Android 离屏诊断实例关闭 `InstanceFlags::DEBUG`，代价是图形调试器中缺少驱动对象名和着色器源码调试信息。保留 `VALIDATION` 的默认设置、相同的 WGSL 和原像素容差。
+
 ## 双端真机验收计划
 
 使用 Sony Xperia 1 III 与 iPhone 16。记录当前提交、系统版本、构建类型、屏幕刷新率、供电和温度状态。两端使用相同样片，记录校验值、编码、码率、关键帧间隔和帧率。基准建议采用 H.264、8-bit BT.709 SDR、恒定帧率 MP4，带 AAC 原声。另测无声、竖屏旋转和高运动素材。

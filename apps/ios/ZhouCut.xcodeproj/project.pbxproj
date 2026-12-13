@@ -11,6 +11,7 @@
 		37F7389B9ECA41245FF05FBE /* ZhouCutApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E463F6A7A3DE715DDC6F73F4 /* ZhouCutApp.swift */; };
 		9E71F2C3F4E2F54A1847805B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 046A629083B659CCA0FEDE32 /* Foundation.framework */; };
 		C74297B58B7C58FA0F28B887 /* MappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59A2A95302BAE83393CCEA1 /* MappingTests.swift */; };
+		B496A00D072AB479F4568123 /* OffscreenTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCDB675F0DDAF8ACE7D45402 /* OffscreenTests.swift */; };
 		E7AF3BFC11B6B37F7B1A71C7 /* zhoucut_editor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3370F9B58A7F7AF5DEC8A2F6 /* zhoucut_editor.swift */; };
 /* End PBXBuildFile section */
 
@@ -31,6 +32,7 @@
 		89106420725EFC397DB32A8B /* ZhouCutTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZhouCutTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E463F6A7A3DE715DDC6F73F4 /* ZhouCutApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ZhouCutApp.swift; path = ZhouCut/ZhouCutApp.swift; sourceTree = "<group>"; };
 		F59A2A95302BAE83393CCEA1 /* MappingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MappingTests.swift; path = ZhouCutTests/MappingTests.swift; sourceTree = "<group>"; };
+		CCDB675F0DDAF8ACE7D45402 /* OffscreenTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OffscreenTests.swift; path = ZhouCutTests/OffscreenTests.swift; sourceTree = "<group>"; };
 		FCD3AFFF9276ACBBC3F311CB /* ZhouCut.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZhouCut.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -79,6 +81,7 @@
 				E463F6A7A3DE715DDC6F73F4 /* ZhouCutApp.swift */,
 				3370F9B58A7F7AF5DEC8A2F6 /* zhoucut_editor.swift */,
 				F59A2A95302BAE83393CCEA1 /* MappingTests.swift */,
+				CCDB675F0DDAF8ACE7D45402 /* OffscreenTests.swift */,
 				7F872D397E400D8024DA31FF /* build-editor.sh */,
 			);
 			sourceTree = "<group>";
@@ -209,6 +212,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C74297B58B7C58FA0F28B887 /* MappingTests.swift in Sources */,
+				B496A00D072AB479F4568123 /* OffscreenTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/editor", "tools/bindgen"]
+members = ["crates/editor", "crates/renderer", "tools/bindgen"]
 resolver = "3"
 
 [workspace.dependencies]

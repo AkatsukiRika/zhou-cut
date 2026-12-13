@@ -8,4 +8,6 @@ publish = false
 crate-type = ["rlib", "cdylib", "staticlib"]
 
 [dependencies]
+thiserror = "2"
 uniffi.workspace = true
+zhoucut-renderer = { path = "../renderer" }
