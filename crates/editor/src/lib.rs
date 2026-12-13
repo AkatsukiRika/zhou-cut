@@ -1,7 +1,9 @@
 uniffi::setup_scaffolding!();
 
 mod offscreen;
+mod video;
 pub use offscreen::{GrayRampReport, RenderError, probe_gray_ramp};
+pub use video::{VideoEdit, VideoFrame};
 
 /// 精确秒数为 ticks / timescale，约分后跨语言传递。
 #[derive(Debug, PartialEq, uniffi::Record)]

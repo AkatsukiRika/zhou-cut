@@ -1,0 +1,41 @@
+#version 450
+#include "video.glsl"
+
+// 每个调用覆盖 8×2 像素，按 32 位字写入 I420，不与相邻调用共享字。
+layout(local_size_x = 8, local_size_y = 4) in;
+layout(std430, binding = 1) writeonly buffer Output { uint words[]; };
+const uint width = 1920;
+const uint height = 1080;
+const uint yWords = width * height / 4;
+const vec3 luma = vec3(0.2126, 0.7152, 0.0722);
+
+void main() {
+    uvec2 tile = gl_GlobalInvocationID.xy;
+    vec4 cb, cr;
+    uint y[4] = uint[4](0, 0, 0, 0);
+    for (uint i = 0; i < 4; ++i) {
+        vec3 sum = vec3(0);
+        for (uint row = 0; row < 2; ++row) {
+            for (uint col = 0; col < 2; ++col) {
+                uint x = i * 2 + col;
+                vec2 p = vec2(tile * uvec2(8, 2) + uvec2(x, row)) + 0.5;
+                vec3 rgb = graded(p / vec2(width, height));
+                sum += rgb;
+                uint code = uint(round(16.0 + 219.0 * dot(rgb, luma)));
+                y[row * 2 + x / 4] |= code << ((x % 4) * 8);
+            }
+        }
+        vec3 avg = sum * 0.25;
+        float value = dot(avg, luma);
+        cb[i] = (128.0 + 112.0 * (avg.b - value) / (1.0 - luma.b)) / 255.0;
+        cr[i] = (128.0 + 112.0 * (avg.r - value) / (1.0 - luma.r)) / 255.0;
+    }
+    uint base = tile.y * (width / 2) + tile.x * 2;
+    words[base] = y[0];
+    words[base + 1] = y[1];
+    words[base + width / 4] = y[2];
+    words[base + width / 4 + 1] = y[3];
+    uint chroma = yWords + tile.y * (width / 8) + tile.x;
+    words[chroma] = packUnorm4x8(cb);
+    words[chroma + yWords / 4] = packUnorm4x8(cr);
+}

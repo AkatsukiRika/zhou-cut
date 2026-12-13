@@ -1,5 +1,5 @@
 @group(0) @binding(0) var source: texture_2d<f32>;
-@group(0) @binding(1) var<uniform> contrast: f32;
+@group(0) @binding(1) var<uniform> grade: vec2f;
 
 @vertex
 fn vertex(@builtin(vertex_index) index: u32) -> @builtin(position) vec4f {
@@ -10,6 +10,6 @@ fn vertex(@builtin(vertex_index) index: u32) -> @builtin(position) vec4f {
 @fragment
 fn fragment(@builtin(position) position: vec4f) -> @location(0) vec4f {
     let pixel = textureLoad(source, vec2i(position.xy), 0);
-    let rgb = (pixel.rgb - 0.5) * contrast + 0.5;
+    let rgb = pixel.rgb * grade.x + grade.y;
     return vec4f(saturate(rgb), pixel.a);
 }

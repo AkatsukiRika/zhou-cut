@@ -26,6 +26,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
+    if (providers.gradleProperty("m0Media").isPresent) {
+        sourceSets["androidTest"].assets.srcDir(layout.buildDirectory.dir("m0-fixture"))
+        defaultConfig.testInstrumentationRunnerArguments["m0Media"] = "true"
+    }
     sourceSets["main"].apply {
         java.srcDir(editorDir.map { it.dir("kotlin") })
         jniLibs.srcDir(editorDir.map { it.dir("jniLibs") })

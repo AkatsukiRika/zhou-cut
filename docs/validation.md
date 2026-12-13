@@ -24,7 +24,7 @@ python3 docs/quickcut_reference.py
 
 ## M0-01 工程与绑定
 
-本项用模拟器验证跨语言调用，无需视频、相册权限或真机。M0-03、M0-04 和 M0-05 的媒体通路与性能仍需逐机验收。以下命令从仓库根目录执行，首次构建需要联网下载依赖。
+本项用模拟器验证跨语言调用，无需视频、相册权限或真机。媒体通路与性能的逐机验收另列。以下命令从仓库根目录执行，首次构建需要联网下载依赖。
 
 2026-12-13 复验时，用临时 Git 索引将源码检出到空目录，复用本机工具链和依赖缓存。Rust 单测 4 项、Android 16（API 36，arm64）仪器测试 1 项、iOS 27.2（iPhone 17 模拟器）XCTest 1 项全部通过。Android 调试包和 iOS 无签名设备构建成功，单独再生成的双端绑定与干净构建结果一致。未运行真机测试。
 
@@ -61,7 +61,7 @@ apps/android/gradlew -p apps/android :app:assembleDebug
 apps/android/gradlew -p apps/android :app:connectedDebugAndroidTest
 ```
 
-[Gradle 任务](../apps/android/app/build.gradle.kts)在预构建时运行[脚本](../apps/android/build-editor.sh)，把 Kotlin 绑定和对应 ABI 的动态库放入 `apps/android/app/build/generated/editor/`。调试包 `apps/android/app/build/outputs/apk/debug/app-debug.apk` 使用本机调试签名。[仪器测试](../apps/android/app/src/androidTest/java/com/zhoucut/app/MappingTest.kt)实际加载打包的 Rust 库并断言上表结果。
+[Gradle 任务](../apps/android/app/build.gradle.kts)在预构建时运行[脚本](../apps/android/build-editor.sh)，按 [UniFFI 配置](../crates/editor/uniffi.toml)生成 Android 绑定，使用带系统版本判断的对象回收逻辑。脚本把 Kotlin 绑定和对应 ABI 的动态库放入 `apps/android/app/build/generated/editor/`。调试包 `apps/android/app/build/outputs/apk/debug/app-debug.apk` 使用本机调试签名。[仪器测试](../apps/android/app/src/androidTest/java/com/zhoucut/app/MappingTest.kt)实际加载打包的 Rust 库并断言上表结果。
 
 ### iOS
 
@@ -126,7 +126,7 @@ xcodebuild -project apps/ios/ZhouCut.xcodeproj -scheme ZhouCut \
 | Android 16 模拟器（API 36，arm64） | Vulkan（SwiftShader） | 64、191 | 32、223 | 0 / 0 |
 | iOS 27.2 模拟器（iPhone 17） | Metal | 64、191 | 32、223 | 0 / 0 |
 
-Rust 工作区 6 项测试、Android 仪器测试 2 项和 iOS XCTest 2 项通过。Android 调试包与 iOS 无签名设备构建成功。未运行真机测试，SwiftShader 为软件实现。M0-03、M0-04 仍需在各自目标手机上验证。
+Rust 工作区 6 项测试、Android 仪器测试 2 项和 iOS XCTest 2 项通过。Android 调试包与 iOS 无签名设备构建成功。未运行真机测试，SwiftShader 为软件实现。真机结果见后续任务。
 
 ### Android 模拟器兼容性
 
@@ -136,6 +136,60 @@ Rust 工作区 6 项测试、Android 仪器测试 2 项和 iOS XCTest 2 项通�
 - 只设置 `DISCARD_HAL_LABELS` 后越过该处，但 SwiftShader 报告 `Invalid source language operand: 10`，渲染未返回，停止了该次测试。
 
 Android 离屏诊断实例关闭 `InstanceFlags::DEBUG`，代价是图形调试器中缺少驱动对象名和着色器源码调试信息。保留 `VALIDATION` 的默认设置、相同的 WGSL 和原像素容差。
+
+## M0-03 Android 媒体通路
+
+运行 `tools/m0-03-sample.sh`，保留生成的 `local-media/ZhouCut-M0.mp4` 供两机共用。基准输入为 6 秒 1920×1080、30 fps、H.264 8-bit、BT.709 SDR 有限范围、48 kHz AAC。1× 全片，对比度 1.5。预期相册新文件可解码 180 帧，PTS 单调，首尾约 0 和 5.967 秒，片长误差不超过一帧。首、中、尾画面左上和右上灰块应从约 64、191 变为 32、223（有损编解码每通道允许 ±5），中央闪光在帧 30、90、150，440 Hz 声音起点与闪光相差不超过 40 ms。无声版应省略音轨。预览应能看到同一调色效果，滑杆可调。
+
+### 真机复测
+
+沿用 M0-01 工具链，确保 Platform Tools 在 PATH 中。只连接目标手机，保持解锁。Android 13 起可读取 Image 的同步 fence。应用最低 API 仍为 24，旧系统保留映射示例。构建脚本使用 NDK 自带的 glslc 和 clang++ 为两种 ABI 编译独立的 Vulkan 适配库。Rust 编辑快照通过原有双端绑定脚本再生成，iOS 仅增加绑定测试。
+
+从仓库根目录运行，已生成样片时跳过第一行。仪器测试只将指定目录的样片打包进测试 APK，完成后删除本轮测试创建的相册条目。未传 `-Pm0Media` 时跳过两项真机往返测试，不能据此认定通过。
+
+```sh
+tools/m0-03-sample.sh
+mkdir -p apps/android/app/build/m0-fixture
+cp local-media/ZhouCut-M0.mp4 apps/android/app/build/m0-fixture/
+ffmpeg -n -i local-media/ZhouCut-M0.mp4 -c:v copy -an apps/android/app/build/m0-fixture/ZhouCut-silent.mp4
+apps/android/gradlew -p apps/android -Pm0Media :app:assembleDebug :app:connectedDebugAndroidTest :app:lintDebug
+adb -d logcat -d -s ZhouVideo:I OffscreenTest:I
+```
+
+再按 [README](../README.md#在-xperia-上试用) 安装调试包、推送样片、选片、拖动、导出并回放。系统文档选择器仅授权所选文件。对比度 1.50 导出后，用本次实际文件名替换下方示例。检查脚本需要开启 Python 断言。
+
+```sh
+adb -d shell ls /sdcard/Movies/ZhouCut/
+mkdir -p artifacts/m0-03
+adb -d pull /sdcard/Movies/ZhouCut/ZhouCut-时间戳.mp4 artifacts/m0-03/export.mp4
+python3 tools/check-m0-video.py artifacts/m0-03/export.mp4
+```
+
+[真机测试](../apps/android/app/src/androidTest/java/com/zhoucut/app/VideoTest.kt)检查发布后的视频和音轨、逐帧 PTS（允许 20 μs 的时间基换算误差），并独立解码首帧读取 Y 平面。对比度 1.5 时，两灰块和红、绿块的 Y 应为 43、208、63、173，每项允许 ±4。[成片检查](../tools/check-m0-video.py)在 Mac 上独立解码，核对 180 个 PTS、视频格式、时长、RGB、闪光、声调和偏移。画面坐标依赖[固定样片](../tools/m0-03-sample.sh)。
+
+### 帧传递与释放
+
+- [解码](../apps/android/app/src/main/java/com/zhoucut/app/VideoSource.kt)先查询解码器和编码器的 1080p30 能力。每次只放行一帧到 PRIVATE ImageReader（最多持有 2 张），取下一张，核对 Image 纳秒时间戳等于解码 PTS 微秒值乘 1000，等待有效的生产者 fence。实测 AHardwareBuffer 为 1920×1088、stride 1920、格式 0x7fa30c06，左上可见 1920×1080。私有平面布局不可见。
+- [Vulkan 适配](../apps/android/app/src/main/cpp/video.cpp)查询到 VkFormat 为 UNDEFINED、externalFormat 为 506。它需要不可变组合采样器，不能当普通 wgpu RGBA 纹理使用。逐帧导入外部内存，从 FOREIGN 队列取得所有权，按 BT.709 窄范围采样并排除底部填充。预览和导出复用 [Rust 快照求值](../crates/editor/src/video.rs)和[同一段采样与调色代码](../crates/renderer/src/video.glsl)。两条路径都在命令末尾归还队列所有权，等待提交 fence 后才销毁导入视图、图像及内存引用，再关闭 HardwareBuffer 与 Image。管线、描述符和命令池在一次播放或导出中复用。
+- [预览](../apps/android/app/src/main/java/com/zhoucut/app/Preview.kt)按单调时钟和原片 PTS 调度，MediaPlayer 播放原声。直接绘制到 1920×1080 RGBA8 SurfaceView 交换链（实测 4 张），呈现等待该图像的写完信号量，重新取得交换链图像后才复用。应用层整帧拷贝 0 次，另有 1 次 GPU 绘制。滑杆在下一帧更新快照，回放成片时用恒等参数。
+- [导出](../apps/android/app/src/main/java/com/zhoucut/app/VideoExport.kt)固定启动时的快照，先排空编码输出再等待输入槽。[计算着色器](../crates/renderer/src/video.comp)直接写可映射的一致性缓冲，有限范围 I420、2×2 平均色度。GPU 写入屏障及 fence 完成后，按 Y、U、V 三个平面复制一次整帧，共 3,110,400 字节，行跨度 1920、960、960。只接受紧密平面布局。以原 PTS 入队后由编码器持有，出队才能复用。全程不经 Kotlin 传像素数组。拷贝统计仅覆盖应用显式操作，驱动、合成器和编解码器内部未知。
+- AAC 压缩包沿用原始时间戳，不单独归零。收到编码 EOS 后停止复用器并关闭文件，再从 MediaStore 待发布条目完整解码。核对帧数和音轨后清除 IS_PENDING。换片、停止、退后台时取消旧请求并串行回收资源，等待 GPU 完成，失败或取消时删除未发布条目。进程被强杀的恢复策略尚未验证。
+
+### 2026-12-13 实测
+
+基于 `5afebf7` 加本次工作区改动。Sony Xperia 1 III（Android 13，API 33，Adreno 660），Debug，屏幕模式 120 Hz，外接供电，系统热状态 0，复测时电池温度 31.9 °C。使用原分辨率合成标记片，无代理。FFmpeg 7.1.1 生成的输入视频码率约 9.84 Mb/s，关键帧间隔 30 帧，SHA-256 为 `2728295639dab068abf8c998c90094386adae99be232c28b36d41f31dac7e777`。不同编码环境可能生成不同指纹，M0-04 请直接复用该文件。
+
+| 检查 | 结果 |
+| --- | --- |
+| 能力与实际运行 | c2.qti.avc.decoder 与 c2.qti.avc.encoder 均支持 1080p30。有声及无声各 180 帧，导出、发布后逐帧回读通过。无声版无音轨 |
+| 界面操作 | 真机系统选片、播放中拖动、导出、回放通过。截屏左右灰块从 64、191 变为 32、223，成片回放为 33、222。预览提交 180 帧约 5.978 秒，回放提交 180 帧约 5.981 秒 |
+| 相册成片 | IS_PENDING 为 0。H.264 约 14.00 Mb/s，视频时间基 1/90000，首尾解码输入 PTS 为 0、5,966,666 μs。成片 180 个显示时间戳相对 30 fps 理论值最大偏差 0.33 μs。视频 6.000 秒，AAC 与容器 6.016 秒 |
+| 独立读回 | 帧 0、90、179 左右灰块 RGB 各通道均为 31、221，红绿通道最大误差 2。闪光帧 30、90、150，声音起点均晚 0.21 ms，频率 439.98–440.08 Hz |
+| 回归 | 参考脚本、Rust 7 项及 fmt、Clippy 通过。Android Debug 构建、真机 5 项（0 跳过）和 lint 通过，6 条警告为工具及依赖版本提示和缺少应用图标。iOS 模拟器 3 项和无签名设备构建通过 |
+
+**编码端取舍。** 同一输入曾用 Vulkan 直接呈现到 MediaCodec 输入 Surface。首帧指定 0 ns 时设备自动填入系统时间，只编码出 1 帧，改为 1 ns 可恢复 180 帧。即使指定 BT.709，独立解码红绿块仍读到 Y=81、145（符合 BT.601）。因此改用显式 I420 输入并直接提交微秒 PTS，红绿块恢复 63、173。代价是一次整帧拷贝和 GPU 等待，单次 180 帧编码阶段从约 1 秒增至约 2 秒。该诊断路径尚未验证其他编码器的布局。
+
+本机证据在 `artifacts/m0-03/`，包括 `final.log`、`final-device.log`、`identity.png`、`graded150.png`、`replay.png`、`export.mp4` 和早期失败记录。仅验证 M0-03 功能。提交帧数不能代表显示帧数，发布构建预热后 60 秒丢帧率、长停顿和交互 P95、实际听感及高运动实拍留待逐机复核。未运行 iPhone 真机。
 
 ## 双端真机验收计划
 

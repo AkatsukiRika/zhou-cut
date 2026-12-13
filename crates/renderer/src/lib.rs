@@ -39,7 +39,9 @@ fn encode_contrast(
     });
     let uniform = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: Some("contrast factor"),
-        contents: &contrast.to_le_bytes(),
+        contents: &contrast_coefficients(contrast)
+            .map(f32::to_le_bytes)
+            .concat(),
         usage: wgpu::BufferUsages::UNIFORM,
     });
     let bindings = device.create_bind_group(&wgpu::BindGroupDescriptor {
@@ -71,4 +73,9 @@ fn encode_contrast(
     pass.set_pipeline(&pipeline);
     pass.set_bind_group(0, &bindings, &[]);
     pass.draw(0..3, 0..1);
+}
+
+/// 两个后端在归一化 RGB 码值上应用同一条直线，最后钳位。
+pub fn contrast_coefficients(contrast: f32) -> [f32; 2] {
+    [contrast, 0.5 * (1.0 - contrast)]
 }
